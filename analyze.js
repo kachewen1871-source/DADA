@@ -24,8 +24,7 @@ export default async function handler(req) {
       请根据用户的出生信息进行严谨的排盘推演。
       注意：
       1. 必须基于"真太阳时"和"二十四节气"进行排盘。
-      2. 对于同一个八字，你的身强/身弱判断和喜用神判断必须保持严谨的一致性。
-      3. 输出必须是严格的 JSON 格式，不要包含 Markdown 标记。
+      2. 输出必须是严格的 JSON 格式，不要包含 Markdown 标记。
     `;
 
     const userPrompt = `
@@ -35,10 +34,9 @@ export default async function handler(req) {
       - 出生地: ${input.birthPlace}
 
       请执行以下任务并返回 JSON 数据：
-      1. 【命局分析】：判断八字格局、身强身弱、喜用神。提取 3-5 个关键标签，并生成一句话总结。
-      2. 【方位建议】：根据喜用神，给出最利于发展的 1-2 个方位。
-      3. 【城市推荐】：推荐 2-3 个具体的中国城市（含评分 0-100）。
-      4. 【锦囊妙计】：给出具体的职业或生活建议。
+      1. 【命局分析】：判断八字格局、身强身弱、喜用神。
+      2. 【城市推荐】：推荐 2-3 个具体的中国城市（含评分 0-100）。
+      3. 【锦囊妙计】：给出具体的职业或生活建议。
 
       请严格按照以下 JSON 结构返回数据：
       {
@@ -77,8 +75,6 @@ export default async function handler(req) {
     });
 
     if (!response.ok) {
-      const errorText = await response.text();
-      console.error("DeepSeek API Error:", errorText);
       return new Response(JSON.stringify({ error: `Upstream API error: ${response.status}` }), { status: 500 });
     }
 
@@ -89,7 +85,6 @@ export default async function handler(req) {
     });
 
   } catch (error) {
-    console.error("Server Error:", error);
     return new Response(JSON.stringify({ error: 'Internal Server Error' }), { status: 500 });
   }
 }
